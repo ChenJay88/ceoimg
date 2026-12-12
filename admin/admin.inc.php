@@ -1639,6 +1639,45 @@ auto_delete(); //定时删除
                 </div>
                 <button type="submit" class="btn btn-primary">保存</button>
             </form>
+            <h5 class="header-dividing">S3 对象存储 <small> Cloudflare R2 / AWS S3 / MinIO / OSS / COS，上传同步到桶，公开域名直链</small></h5>
+            <form action="<?php echo $_SERVER['SCRIPT_NAME']; ?>" method="post">
+                <div class="col-md-12">
+                    <div class="form-group col-md-2"><div class="switch switch-inline">
+                        <input type="hidden" name="s3_status" value="0">
+                        <input type="checkbox" name="s3_status" value="1" <?php if (!empty($config['s3_status'])) echo 'checked="checked"'; ?>>
+                        <label style="font-weight: bold">启用 S3 存储</label></div></div>
+                    <div class="form-group col-md-2"><div class="switch switch-inline" data-toggle="tooltip" title="R2/MinIO 用路径风格；AWS S3 可关">
+                        <input type="hidden" name="s3_path_style" value="0">
+                        <input type="checkbox" name="s3_path_style" value="1" <?php if (!isset($config['s3_path_style']) || $config['s3_path_style']) echo 'checked="checked"'; ?>>
+                        <label style="font-weight: bold">路径风格</label></div></div>
+                    <div class="form-group col-md-2"><div class="switch switch-inline" data-toggle="tooltip" title="上传到 S3 成功后删除本地文件，开启后本地列表/缩略图不可用">
+                        <input type="hidden" name="s3_complete_del_local" value="0">
+                        <input type="checkbox" name="s3_complete_del_local" value="1" <?php if (!empty($config['s3_complete_del_local'])) echo 'checked="checked"'; ?>>
+                        <label style="font-weight: bold">完成删除本地</label></div></div>
+                    <div class="form-group col-md-2"><div class="switch switch-inline" data-toggle="tooltip" title="删除本地文件时同步删除 S3 对象">
+                        <input type="hidden" name="s3_delloc_sync" value="0">
+                        <input type="checkbox" name="s3_delloc_sync" value="1" <?php if (!isset($config['s3_delloc_sync']) || $config['s3_delloc_sync']) echo 'checked="checked"'; ?>>
+                        <label style="font-weight: bold">同步删除</label></div></div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group col-md-4"><label data-toggle="tooltip" title="R2: https://你的account_id.r2.cloudflarestorage.com">Endpoint</label>
+                        <input type="text" class="form-control" name="s3_endpoint" value="<?php echo htmlspecialchars($config['s3_endpoint'] ?? ''); ?>" placeholder="https://<account_id>.r2.cloudflarestorage.com"></div>
+                    <div class="form-group col-md-2"><label>Bucket 桶名</label>
+                        <input type="text" class="form-control" name="s3_bucket" value="<?php echo htmlspecialchars($config['s3_bucket'] ?? ''); ?>" placeholder="ceoimg-storage"></div>
+                    <div class="form-group col-md-2"><label data-toggle="tooltip" title="R2 填 auto">Region</label>
+                        <input type="text" class="form-control" name="s3_region" value="<?php echo htmlspecialchars($config['s3_region'] ?? 'auto'); ?>"></div>
+                    <div class="form-group col-md-4"><label data-toggle="tooltip" title="R2 自定义域名或 r2.dev 公开地址，末尾不加 /">公开访问域名</label>
+                        <input type="text" class="form-control" name="s3_public_url" value="<?php echo htmlspecialchars($config['s3_public_url'] ?? ''); ?>" placeholder="https://img.example.com"></div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group col-md-6"><label>Access Key ID</label>
+                        <input type="text" class="form-control" name="s3_access_key" value="<?php echo htmlspecialchars($config['s3_access_key'] ?? ''); ?>" autocomplete="off"></div>
+                    <div class="form-group col-md-6"><label>Secret Access Key</label>
+                        <input type="password" class="form-control" name="s3_secret_key" value="<?php echo htmlspecialchars($config['s3_secret_key'] ?? ''); ?>" autocomplete="off"></div>
+                </div>
+                <div class="form-group"><input type="hidden" class="form-control" name="update" value="<?php echo date("Y-m-d H:i:s"); ?>"></div>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </form>
         </div>
     </div>
 </div>

@@ -1729,6 +1729,10 @@ function is_local($url)
 function rand_imgurl($text = null)
 {
     global $config;
+    // 开启 S3 且配置了公开域名时，图片直链走对象存储域名
+    if ($text === null && !empty($config['s3_status']) && !empty($config['s3_public_url'])) {
+        return rtrim($config['s3_public_url'], '/');
+    }
     $url = $text ?? ($config['imgurl'] ?? '');
     $url = explode(',', $url);
     return $url[array_rand($url, 1)];
@@ -2103,6 +2107,12 @@ function validUrl($url)
 function any_upload($remoteFile = null, $localFile = null, $way = 'upload')
 {
     global $config;
+
+    // S3 兼容对象存储同步（R2 等），与 FTP 并行，互不影响
+    if (!empty($config['s3_status'])) {
+        require_once __DIR__ . '/S3Storage.php';
+        @s3_sync($remoteFile, $localFile, $way);
+    }
 
     if (empty($config['ftp_status'])) return null;
     require_once __DIR__ . '/Ftp.php';

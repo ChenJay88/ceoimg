@@ -37,6 +37,19 @@ docker compose up -d --build
 3. 后台可调：游客上传开关、单文件上限（`maxSize`）、单次张数（`maxUploadFiles`）、允许格式、水印、压缩等。改大上限时同步调大 PHP 与 Nginx 限制。
 4. API Token 在后台生成，存于 `config/api_key.php`，勿提交到公开仓库。
 
+## S3 对象存储（Cloudflare R2 等）
+
+可选。默认本地存储；开启后上传同步到 S3 兼容桶（R2 / AWS S3 / MinIO / 阿里云 OSS / 腾讯云 COS），删除同步删对象，图片直链走公开域名。纯 PHP 实现 SigV4 签名，无需 Composer。
+
+以 Cloudflare R2 为例（免费额度：10GB 存储 + 每月 100 万次写入 / 1000 万次读取，下载免费；开通需绑支付方式，免费额度内不扣费）：
+
+1. Cloudflare 后台 → R2 → 创建桶（如 `ceoimg-storage`）。
+2. 桶设置 → 公开访问：绑定自定义域名（如 `img.example.com`，推荐）或开启 r2.dev 地址。
+3. R2 → 管理 API 令牌 → 创建令牌，权限选「对象读和写」，范围限定该桶，记下 Access Key ID 与 Secret。
+4. 图床后台 → S3 对象存储：启用，Endpoint 填 `https://<account_id>.r2.cloudflarestorage.com`，Bucket 填桶名，Region 填 `auto`，路径风格开启，公开访问域名填第 2 步的域名，填入密钥保存。
+
+注意：对象键与本地路径一致（`i/年/月/日/文件名`）。「完成删除本地」开启后本地列表与缩略图不可用，一般保持关闭（本地留一份，桶里一份）。已有旧图不会自动迁移，需手动同步 `i/` 目录到桶。
+
 ## 目录说明
 
 | 路径 | 说明 |

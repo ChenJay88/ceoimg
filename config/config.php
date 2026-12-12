@@ -24,6 +24,17 @@ $config = array(
 	'ftp_time' => 30,
 	'ftp_complete_del_local' => 0,
 	'ftp_delloc_sync' => 1,
+	// S3 兼容对象存储（Cloudflare R2 / AWS S3 / MinIO / OSS / COS），默认关闭，本地存储
+	's3_status' => 0,
+	's3_endpoint' => '', // R2: https://<account_id>.r2.cloudflarestorage.com
+	's3_bucket' => '',
+	's3_access_key' => '',
+	's3_secret_key' => '',
+	's3_region' => 'auto', // R2 填 auto
+	's3_public_url' => '', // 公开访问域名，如 https://img.example.com，末尾不加 /
+	's3_path_style' => 1,
+	's3_complete_del_local' => 0,
+	's3_delloc_sync' => 1,
 	'captcha' => 0,
 	'mustLogin' => 0,
 	'apiStatus' => 1,
