@@ -1,0 +1,54 @@
+# CEO图床
+
+清爽蓝白界面的自托管图床，基于开源项目 [EasyImage 2.8.7](https://github.com/icret/EasyImages2.0)（GPL-2.0）二次开发：重做了首页 UI（蓝白渐变、白卡片、虚线拖拽区、胶囊按钮、功能卡片、移动端适配、深色模式开关），并做了若干安全与体验修正。无数据库，图片按年/月/日落盘，适合个人与小团队自用。
+
+## 功能
+
+- 点击 / 拖拽 / 粘贴多图上传，单张最大 50MB、单次最多 30 张（可调）
+- 上传后即时生成直链、Markdown、HTML、论坛（BBCode）代码
+- 每张图附专属删除链接，用户可自行删图
+- 游客上传开关、仅登录上传、上传账号（guest）管理
+- API 上传（Token 管理），兼容 PicGo / ShareX / uPic 等工具
+- 图片压缩、格式转换、文字/图片水印、缩略图、EXIF 查看
+- 后台：文件管理、统计图表、登录/上传日志、回收站
+- 深色模式、移动端适配
+
+## 快速开始（Docker，推荐）
+
+```bash
+git clone https://github.com/ChenJay88/ceoimg.git
+cd ceoimg
+docker compose up -d --build
+```
+
+打开 `http://你的服务器IP:8080` 即可。图片与配置通过 volume 持久化在 `./i` 与 `./config`。
+
+## 手动安装（宝塔 / PHP）
+
+1. 环境：PHP 8.2（7.4–8.4 均可），扩展 `gd`、`exif`、`zip`、`intl`、`mbstring`、`fileinfo`；Nginx 或 Apache。
+2. 把本仓库文件放到站点根目录，确保 `i/`、`config/`、`admin/logs/` 对 PHP 运行用户可写。
+3. PHP 配置建议：`upload_max_filesize = 55M`、`post_max_size = 60M`、`max_file_uploads = 30`、`memory_limit = 512M`。
+4. Nginx 需允许大文件：站点配置加 `client_max_body_size 60m;`。
+
+## 首次配置
+
+1. 编辑 `config/config.php`：把 `domain` 与 `imgurl` 改成你的域名，`title` 改成你的站名。
+2. 访问 `/admin/`，默认账号 `admin`、默认密码 `admin@123`，**登录后立即在后台修改密码**。
+3. 后台可调：游客上传开关、单文件上限（`maxSize`）、单次张数（`maxUploadFiles`）、允许格式、水印、压缩等。改大上限时同步调大 PHP 与 Nginx 限制。
+4. API Token 在后台生成，存于 `config/api_key.php`，勿提交到公开仓库。
+
+## 目录说明
+
+| 路径 | 说明 |
+|---|---|
+| `index.php` | 首页上传界面 |
+| `public/static/ceo-ui.css` | 清爽蓝白主题样式 |
+| `app/` | 上传、删除、缩略图、水印等核心逻辑 |
+| `admin/` | 后台管理 |
+| `api/` | API 上传接口 |
+| `config/` | 站点配置、API Token、上传账号 |
+| `i/` | 图片存储目录（按年/月/日） |
+
+## 致谢与许可
+
+本项目是 [icret/EasyImages2.0](https://github.com/icret/EasyImages2.0) 的二次开发，保留原作者信息与上游文档（`docs/`，含上游 README）。遵循 [GPL-2.0](LICENSE)：可自由使用、修改与分发，衍生作品须同样以 GPL 开源。请勿用于违法用途，上传内容责任由站点运营者自负。

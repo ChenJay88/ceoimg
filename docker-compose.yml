@@ -1,0 +1,12 @@
+services:
+  ceoimg:
+    build: .
+    container_name: ceoimg
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      # 图片存储与配置持久化（首次启动前确保目录存在且可写）
+      - ./i:/var/www/html/i
+      - ./config:/var/www/html/config
+      - ./admin/logs:/var/www/html/admin/logs

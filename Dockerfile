@@ -1,0 +1,20 @@
+FROM php:8.2-apache
+# EasyImage 需要的扩展：gd（缩略图/水印）、exif、zip、intl、mbstring
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libpng-dev libjpeg-dev libfreetype6-dev libwebp-dev libzip-dev libicu-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" gd exif zip intl mbstring \
+    && a2enmod rewrite headers \
+    && rm -rf /var/lib/apt/lists/*
+# 上传上限：单文件 50MB / 单次 30 张
+RUN { \
+      echo 'upload_max_filesize = 55M'; \
+      echo 'post_max_size = 60M'; \
+      echo 'max_file_uploads = 30'; \
+      echo 'memory_limit = 512M'; \
+    } > /usr/local/etc/php/conf.d/ceoimg.ini
+WORKDIR /var/www/html
+COPY . /var/www/html/
+RUN chown -R www-data:www-data /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
+    && chmod -R u+rwX /var/www/html/i /var/www/html/config /var/www/html/admin/logs
+EXPOSE 80
