@@ -3,11 +3,13 @@
 // 首次部署：把 domain / imgurl 改成你的域名，登录后台（admin / admin@123）后立即修改密码。
 $config = array(
 	'title' => 'CEO图床',
+	'site_logo' => '',
+	'site_favicon' => '',
 	'keywords' => '图床,免费图床,图片托管,在线图床,图片直链,Markdown图床',
-	'description' => 'CEO图床 — 免费图片托管服务，支持点击、拖拽、粘贴多图上传，单张最大 50MB、单次最多 30 张，上传后即时生成直链、Markdown、HTML 与论坛代码，并提供专属删除链接可随时删图，兼容手机与电脑。',
-	'tips' => '<a><li class="icon icon-bullhorn text-muted"> 单文件≤50M,单次上传≤30张</li></a>',
+	'description' => 'CEO图床 — 免费图片托管服务，支持点击、拖拽、粘贴多图上传，上传后即时生成直链、Markdown、HTML 与论坛代码，并提供专属删除链接可随时删图，兼容手机与电脑。',
+	'tips' => '', // 历史字段，当前界面不渲染
 	'notice_status' => 0,
-	'notice' => '<p>欢迎使用 CEO图床</p><p>支持点击、拖拽、粘贴上传图片，单张最大 50MB，单次最多 30 张。</p>',
+	'notice' => '<p>欢迎使用 CEO图床</p><p>支持点击、拖拽、粘贴上传图片。</p>',
 	'domain' => 'https://example.com',
 	'imgurl' => 'https://example.com',
 	'user' => 'admin',
@@ -70,7 +72,7 @@ $config = array(
 	'imgRatio_preserve_headers' => 1,
 	'static_cdn' => 0,
 	'theme' => 'default',
-	'static_cdn_url' => 'https://fastly.jsdelivr.net/gh/icret/EasyImages2.0',
+	'static_cdn_url' => 'https://fastly.jsdelivr.net/gh/ChenJay88/ceoimg@main',
 	'TinyPng_key' => '',
 	'checkImg' => 0,
 	'checkImg_value' => 80,

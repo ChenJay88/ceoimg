@@ -18,7 +18,7 @@ if (!function_exists('read_total_json')) {
 	<title><?php echo $config['title']; ?></title>
 	<meta name="keywords" content="<?php echo $config['keywords']; ?>" />
 	<meta name="description" content="<?php echo $config['description']; ?>" />
-	<link rel="shortcut icon" type="image/x-icon" href="<?php static_cdn(); ?>/favicon.ico?v=20261210" />
+	<?php if (!empty($config['site_favicon'])): ?><link rel="shortcut icon" href="<?php echo htmlspecialchars($config['site_favicon']); ?>" /><?php else: ?><link rel="shortcut icon" type="image/x-icon" href="<?php static_cdn(); ?>/favicon.ico?v=20261210" /><?php endif; ?>
 	<link rel="icon" type="image/png" sizes="192x192" href="<?php static_cdn(); ?>/ceo-icon-192.png" />
 	<link rel="apple-touch-icon" sizes="180x180" href="<?php static_cdn(); ?>/apple-touch-icon.png" />
 	<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/zui/css/zui.min.css">
@@ -37,7 +37,7 @@ if (!function_exists('read_total_json')) {
 
 <body class="container">
 	<div class="page-header">
-		<a class="ceo-brand" href="<?php echo $config['domain']; ?>/"><span class="ceo-logo">CEO</span><span class="ceo-word"><?php echo htmlspecialchars($config['title'] ?: 'CEO图床'); ?></span></a>
+		<a class="ceo-brand" href="<?php echo $config['domain']; ?>/"><?php if (!empty($config['site_logo'])): ?><img class="ceo-logo-img" src="<?php echo htmlspecialchars($config['site_logo']); ?>" alt="logo" style="height:32px;width:32px;object-fit:contain;border-radius:8px"><?php else: ?><span class="ceo-logo">CEO</span><?php endif; ?><span class="ceo-word"><?php echo htmlspecialchars($config['title'] ?: 'CEO图床'); ?></span></a>
 		<div class="navbar-header">
 			<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse-EasyImage">
 				<span class="icon icon-bars"></span>

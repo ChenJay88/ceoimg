@@ -447,6 +447,14 @@ auto_delete(); //定时删除
                     <input type="text" class="form-control" name="title" required="required" value="<?php echo $config['title']; ?>">
                 </div>
                 <div class="form-group">
+                    <label>站点图标 Logo | 图片URL，留空用默认</label>
+                    <input type="url" class="form-control" name="site_logo" value="<?php echo htmlspecialchars($config['site_logo'] ?? ''); ?>" placeholder="https://example.com/logo.png">
+                </div>
+                <div class="form-group">
+                    <label>浏览器图标 Favicon | 图片URL，留空用默认</label>
+                    <input type="url" class="form-control" name="site_favicon" value="<?php echo htmlspecialchars($config['site_favicon'] ?? ''); ?>" placeholder="https://example.com/favicon.ico">
+                </div>
+                <div class="form-group">
                     <label>网站关键字</label>
                     <input type="text" class="form-control" name="keywords" required="required" value="<?php echo $config['keywords']; ?>" onkeyup="this.value=this.value.replace(/\s/g,'')">
                 </div>
