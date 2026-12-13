@@ -24,7 +24,7 @@ if (!function_exists('read_total_json')) {
 	<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/zui/css/zui.min.css">
 	<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/nprogress/nprogress.min.css">
 	<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/zui/theme/zui-theme-<?php echo $config['theme']; ?>.css">
-	<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/ceo-ui.css?v=20261213a">
+	<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/ceo-ui.css?v=20261213b">
 	<script type="application/javascript" src="<?php static_cdn(); ?>/public/static/zui/lib/jquery/jquery-3.6.4.min.js"></script>
 	<script type="application/javascript" src="<?php static_cdn(); ?>/public/static/zui/js/zui.min.js"></script>
 	<!--[if lt IE 9]>
