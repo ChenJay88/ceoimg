@@ -18,4 +18,8 @@ COPY . /var/www/html/
 RUN mkdir -p /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
     && chown -R www-data:www-data /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
     && chmod -R u+rwX /var/www/html/i /var/www/html/config /var/www/html/admin/logs
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["apache2-foreground"]
 EXPOSE 80
