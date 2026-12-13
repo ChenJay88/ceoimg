@@ -1,7 +1,7 @@
 <?php
 include_once __DIR__ . "/header.php";
 ?>
-<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/EasyImage.css?v=20261213d">
+<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/EasyImage.css?v=20261213e">
 <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/viewjs/viewer.min.css">
 <div class="row">
     <div class="col-md-12">
