@@ -81,7 +81,7 @@ if (isset($_POST['password']) and isset($_POST['user'])) {
             icon: "check" // 定义消息图标
             }).show();
         </script>';
-        header("refresh:2;url=" . $config['domain'] . "");
+        echo '<script>setTimeout(function(){location.href="' . $config['domain'] . '";},2000);</script>';
     } else {
         echo '
         <script> 
@@ -90,7 +90,7 @@ if (isset($_POST['password']) and isset($_POST['user'])) {
             icon: "times" // 定义消息图标
             }).show();
         </script>';
-        header("refresh:2;");
+        echo '<script>setTimeout(function(){location.reload();},2000);</script>';
     }
 
     // 登录日志

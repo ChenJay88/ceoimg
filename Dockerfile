@@ -12,6 +12,8 @@ RUN { \
       echo 'post_max_size = 60M'; \
       echo 'max_file_uploads = 30'; \
       echo 'memory_limit = 512M'; \
+      echo 'display_errors = Off'; \
+      echo 'log_errors = On'; \
     } > /usr/local/etc/php/conf.d/ceoimg.ini
 WORKDIR /var/www/html
 COPY . /var/www/html/

@@ -1,4 +1,5 @@
 <?php
+ob_start(); // 输出缓冲，避免 header() 已发送警告
 require_once __DIR__ . '/base.php';
 require_once __DIR__ . '/WaterMask.php';
 require_once APP_ROOT . '/config/config.guest.php';
