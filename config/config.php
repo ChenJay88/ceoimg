@@ -4,6 +4,7 @@
 $config = array(
 	'title' => 'CEO图床',
 	'site_logo' => '',
+	'show_qr' => 1,
 	'site_favicon' => '',
 	'keywords' => '图床,免费图床,图片托管,在线图床,图片直链,Markdown图床',
 	'description' => 'CEO图床 — 免费图片托管服务，支持点击、拖拽、粘贴多图上传，上传后即时生成直链、Markdown、HTML 与论坛代码，并提供专属删除链接可随时删图，兼容手机与电脑。',

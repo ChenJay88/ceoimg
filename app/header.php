@@ -44,7 +44,7 @@ if (!function_exists('read_total_json')) {
 			</button>
 		</div>
 		<div class="ceo-tools">
-			<a class="ceo-qr-float" data-toggle="modal" href="#qr" title="二维码 · 手机上传"><i class="icon icon-qrcode"></i><span>扫码上传</span></a>
+			<?php if (($config['show_qr'] ?? 1) != 0): ?><a class="ceo-qr-float" data-toggle="modal" href="#qr" title="二维码 · 手机上传"><i class="icon icon-qrcode"></i><span>扫码上传</span></a><?php endif; ?>
 			<?php if ($config['dark-mode']) : ?><a class="ceo-tool" id="dark" title="暗黑模式"><i class="icon icon-lightbulb" id="dark_ico"></i></a><?php endif; ?>
 		</div>
 		<div class="collapse navbar-collapse navbar-collapse-EasyImage">
