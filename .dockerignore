@@ -5,3 +5,6 @@
 i/2*/
 admin/logs/*
 !admin/logs/.gitkeep
+*.bak*
+config/config.php
+config/api_key.php

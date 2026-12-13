@@ -49,9 +49,9 @@ FIX_RECORD.md
 admin/logs/
 
 # ---- 本地部署配置（含密码/Token，勿提交真实值）----
-# config/config.php
-# config/api_key.php
-# config/config.guest.php
+config/config.php
+config/api_key.php
+config/config.guest.php
 *.bak*
 .user.ini
 

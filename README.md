@@ -21,7 +21,7 @@ cd ceoimg
 docker compose up -d --build
 ```
 
-打开 `http://你的服务器IP:8080` 即可。图片与配置通过 volume 持久化在 `./i` 与 `./config`。
+打开 `http://你的服务器IP:8080` 即可。**⚠️ 立即访问 `/admin/` 修改默认密码（admin / admin@123），并在后台把域名改成你自己的，再对外公开。**图片与配置通过 volume 持久化在 `./i` 与 `./config`。
 
 ## 手动安装（宝塔 / PHP）
 
