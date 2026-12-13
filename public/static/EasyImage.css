@@ -67,3 +67,7 @@
     .card:hover .bottom-bar, .bottom-bar:hover {
         opacity: 1;
     }
+.cards{padding:20px 8px 8px}
+.listNum img{object-fit:cover}
+.card{margin-bottom:16px}
+body{min-height:100vh}

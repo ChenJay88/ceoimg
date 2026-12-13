@@ -183,7 +183,7 @@ if ($config['ad_top']) echo $config['ad_top_info'];
       <div class="btn btn-mini btn-primary btn-back-to-top"><i class="icon icon-arrow-up"></i></div>
     </div>
   </div>
-  <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/EasyImage.css?v=20261213c">
+  <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/EasyImage.css?v=20261213d">
   <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/viewjs/viewer.min.css">
   <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/zui/lib/bootbox/bootbox.min.css">
   <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/zui/lib/datetimepicker/datetimepicker.min.css">
