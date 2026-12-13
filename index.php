@@ -7,11 +7,11 @@ mustLogin();
 ?>
 <div class="ceo-hero">
   <h1>传图片，拿直链</h1>
-  <p>拖进来 → 上传 → 复制链接，免注册 · 单张最大 50MB</p>
+  <p>拖进来 → 上传 → 复制链接，免注册 · 单张最大 <?php echo round($config['maxSize']/1048576); ?>MB</p>
 </div>
 <div class="ceo-features">
   <div class="ceo-feature"><strong>免注册</strong><span>打开就能传</span></div>
-  <div class="ceo-feature"><strong>50MB</strong><span>单张上限</span></div>
+  <div class="ceo-feature"><strong><?php echo round($config['maxSize']/1048576); ?>MB</strong><span>单张上限</span></div>
   <div class="ceo-feature"><strong>全球加速</strong><span>CDN 分发</span></div>
   </div>
 <div class="col-md-12">
