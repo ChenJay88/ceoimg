@@ -22,4 +22,7 @@ COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["apache2-foreground"]
+# 上传目录禁止执行 PHP、关闭目录列表、屏蔽敏感文件
+RUN printf '<Directory /var/www/html/i>\n    AllowOverride None\n    php_admin_flag engine off\n    Options -Indexes -ExecCGI\n</Directory>\n<Directory /var/www/html>\n    Options -Indexes\n</Directory>\n<FilesMatch "\\.(bak|sql|log|ini)$">\n    Require all denied\n</FilesMatch>\n' > /etc/apache2/conf-available/ceoimg-hardening.conf \
+    && a2enconf ceoimg-hardening
 EXPOSE 80
