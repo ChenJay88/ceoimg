@@ -444,7 +444,7 @@ auto_delete(); //定时删除
                 </div>
                 <div class="form-group">
                     <label>网站标题</label>
-                    <input type="text" class="form-control" name="title" required="required" value="<?php echo $config['title']; ?>" onkeyup="this.value=this.value.trim()">
+                    <input type="text" class="form-control" name="title" required="required" value="<?php echo $config['title']; ?>">
                 </div>
                 <div class="form-group">
                     <label>网站关键字</label>
@@ -452,7 +452,7 @@ auto_delete(); //定时删除
                 </div>
                 <div class="form-group">
                     <label>网站描述</label>
-                    <textarea class="form-control" rows="2" name="description" required="required" onkeyup="this.value=this.value.replace(/\s/g,'')"><?php echo $config['description']; ?></textarea>
+                    <textarea class="form-control" rows="2" name="description" required="required"><?php echo $config['description']; ?></textarea>
                 </div>
                 <div class="form-group">
                     <label data-toggle="tooltip" title="不同公告以a标签换行分割">滚动公告 | 支持html</label>
@@ -1288,7 +1288,7 @@ auto_delete(); //定时删除
                     </div>
                     <div class="form-group col-md-4">
                         <div class="input-control has-icon-left">
-                            <input type="text" name="password" id="password" class="form-control" value="" required="required" placeholder="更改管理密码" onkeyup="this.value=this.value.replace(/\s/g,'')">
+                            <input type="text" name="password" id="password" class="form-control" value="" required="required" placeholder="更改管理密码">
                             <input type="hidden" name="password" id="md5_password">
                             <label for="password" class="input-control-icon-left"><i class="icon icon-key"></i></label>
                         </div>
@@ -1323,7 +1323,7 @@ auto_delete(); //定时删除
                     </div>
                     <div class="form-group col-md-3">
                         <div class="input-control has-icon-left">
-                            <input type="text" name="uploader_password" id="uploader_password" class="form-control" value="" required="required" autocomplete="off" placeholder="添加/更改 上传者密码" onkeyup="this.value=this.value.replace(/\s/g,'')">
+                            <input type="text" name="uploader_password" id="uploader_password" class="form-control" value="" required="required" autocomplete="off" placeholder="添加/更改 上传者密码">
                             <input type="hidden" name="uploader_password" id="uploader_md5_password">
                             <label for="password" class="input-control-icon-left"><i class="icon icon-key"></i></label>
                         </div>
@@ -1627,7 +1627,7 @@ auto_delete(); //定时删除
                     </div>
                     <div class="form-group col-md-2">
                         <label data-toggle="tooltip" title="FTP 密码">密码</label>
-                        <input type="password" class="form-control" name="ftp_pass" value="<?php echo $config['ftp_pass']; ?>" onkeyup="this.value=this.value.replace(/\s/g,'')" placeholder="FTP 密码">
+                        <input type="password" class="form-control" name="ftp_pass" value="<?php echo $config['ftp_pass']; ?>" placeholder="FTP 密码">
                     </div>
                     <div class="form-group col-md-3">
                         <label data-toggle="tooltip" title="网址与图片域名一致, 末尾不加'/'">远程图片域名</label>

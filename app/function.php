@@ -651,7 +651,13 @@ function static_cdn()
     if (!empty($config['static_cdn'])) {
         echo $config['static_cdn_url'] ?? '';
     } else {
-        echo $config['domain'] ?? '';
+        $domain = $config['domain'] ?? '';
+        $host = parse_url($domain, PHP_URL_HOST);
+        $current = $_SERVER['HTTP_HOST'] ?? '';
+        $currentHost = preg_replace('/:\d+$/', '', $current);
+        // First run (domain still example.com) or access via IP/other host:
+        // root-relative assets so the page and admin login actually work.
+        echo ($host && $currentHost && strcasecmp($host, $currentHost) !== 0) ? '' : $domain;
     }
 }
 
@@ -2134,7 +2140,7 @@ function any_upload($remoteFile = null, $localFile = null, $way = 'upload')
         $ftp->pasv($config['ftp_pasv'] ?? null);
     } catch (Throwable $e) {
         // 旧写法只捕 FtpException，ftp_connect 失败等抛 Warning/TypeError 时无人接管
-        echo 'Error: ', $e->getMessage();
+        error_log('ceoimg FTP sync error: ' . $e->getMessage());
         return null;
     }
 
@@ -2156,7 +2162,7 @@ function any_upload($remoteFile = null, $localFile = null, $way = 'upload')
                 // 上传文件 远端->本地 模式: $config['ftp_mode']
                 $ftp->put($remoteFile, $localFile, 2);
             } catch (FtpException $e) {
-                echo 'Error: ', $e->getMessage();
+                error_log('ceoimg FTP sync error: ' . $e->getMessage());
             }
             break;
         case 'delete':
@@ -2182,7 +2188,7 @@ function any_upload($remoteFile = null, $localFile = null, $way = 'upload')
                 // 此处 $remoteFile为源文件名及路径 $localFile为新文件名及路径
                 $ftp->rename($remoteFile, $localFile);
             } catch (FtpException $e) {
-                echo 'Error: ', $e->getMessage();
+                error_log('ceoimg FTP sync error: ' . $e->getMessage());
             }
             break;
     }

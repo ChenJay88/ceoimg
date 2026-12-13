@@ -6,10 +6,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install -j"$(nproc)" gd exif zip intl mbstring \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
-# 上传上限：单文件 50MB / 单次 30 张
+# 上传上限：与后台滑杆上限对齐（单文件最高 100MB）
 RUN { \
-      echo 'upload_max_filesize = 55M'; \
-      echo 'post_max_size = 60M'; \
+      echo 'upload_max_filesize = 105M'; \
+      echo 'post_max_size = 110M'; \
       echo 'max_file_uploads = 30'; \
       echo 'memory_limit = 512M'; \
       echo 'display_errors = Off'; \

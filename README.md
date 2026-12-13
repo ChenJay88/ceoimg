@@ -25,16 +25,16 @@ docker compose up -d --build
 
 ## 手动安装（宝塔 / PHP）
 
-1. 环境：PHP 8.2（7.4–8.4 均可），扩展 `gd`、`exif`、`zip`、`intl`、`mbstring`、`fileinfo`；Nginx 或 Apache。
+1. 环境：PHP 8.2（7.4–8.4 均可），扩展 `gd`、`exif`、`zip`、`intl`、`mbstring`、`fileinfo`、`curl`（S3 同步必需）、`openssl`、`iconv`，用 FTP 同步再加 `ftp`；Nginx 或 Apache。
 2. 把本仓库文件放到站点根目录，确保 `i/`、`config/`、`admin/logs/` 对 PHP 运行用户可写。
-3. PHP 配置建议：`upload_max_filesize = 55M`、`post_max_size = 60M`、`max_file_uploads = 30`、`memory_limit = 512M`。
-4. Nginx 需允许大文件：站点配置加 `client_max_body_size 60m;`。
+3. PHP 配置建议（与后台滑杆上限 100MB 对齐）：`upload_max_filesize = 105M`、`post_max_size = 110M`、`max_file_uploads = 30`、`memory_limit = 512M`、`display_errors = Off`、`log_errors = On`（错误回显会污染页面与上传返回）。
+4. Nginx 需允许大文件：站点配置加 `client_max_body_size 110m;`。
 
 ## 首次配置
 
 1. 编辑 `config/config.php`：把 `domain` 与 `imgurl` 改成你的域名，`title` 改成你的站名。
 2. 访问 `/admin/`，默认账号 `admin`、默认密码 `admin@123`，**登录后立即在后台修改密码**。
-3. 后台可调：游客上传开关、单文件上限（`maxSize`）、单次张数（`maxUploadFiles`）、允许格式、水印、压缩等。改大上限时同步调大 PHP 与 Nginx 限制。
+3. 后台可调：游客上传开关、单文件上限（`maxSize`）、单次张数（`maxUploadFiles`）、允许格式、水印、压缩等。后台滑杆最高 100MB，Docker 镜像与上面手动配置的 PHP/Nginx 限制已与之对齐；若你改过 PHP/Nginx 为更小的值，调大滑杆前先同步调大它们，否则上传会被截断。
 4. API Token 在后台生成，存于 `config/api_key.php`，勿提交到公开仓库。
 
 ## S3 对象存储（Cloudflare R2 等）

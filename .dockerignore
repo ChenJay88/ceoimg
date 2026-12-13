@@ -8,3 +8,4 @@ admin/logs/*
 *.bak*
 config/config.php
 config/api_key.php
+config/config.guest.php

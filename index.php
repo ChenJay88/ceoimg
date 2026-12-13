@@ -7,15 +7,15 @@ mustLogin();
 ?>
 <div class="ceo-hero">
   <h1>传图片，拿直链</h1>
-  <p>拖进来 → 上传 → 复制链接，免注册 · 单张最大 <?php echo round($config['maxSize']/1048576); ?>MB</p>
+  <p>拖进来 → 上传 → 复制链接，<?php echo empty($config['mustLogin']) ? '免注册' : '登录后上传'; ?> · 单张最大 <?php echo round($config['maxSize']/1048576); ?>MB</p>
 </div>
 <div class="ceo-features">
-  <div class="ceo-feature"><strong>免注册</strong><span>打开就能传</span></div>
+  <div class="ceo-feature"><strong><?php echo empty($config['mustLogin']) ? '免注册' : '登录上传'; ?></strong><span><?php echo empty($config['mustLogin']) ? '打开就能传' : '账号登录后使用'; ?></span></div>
   <div class="ceo-feature"><strong><?php echo round($config['maxSize']/1048576); ?>MB</strong><span>单张上限</span></div>
   <div class="ceo-feature"><strong>全球加速</strong><span>CDN 分发</span></div>
   </div>
 <div class="col-md-12">
-  <div id='upShowID' class="uploader col-md-12 clo-xs-12" data-ride="uploader" data-url="<?php echo $config['domain']; ?>/app/upload.php">
+  <div id='upShowID' style="--ceo-max-files:'<?php echo (int) $config['maxUploadFiles']; ?>'" class="uploader col-md-12 clo-xs-12" data-ride="uploader" data-url="<?php echo $config['domain']; ?>/app/upload.php">
     <div class="uploader-message text-center">
       <div class="content"></div>
       <button type="button" class="close">x</button>
@@ -87,10 +87,8 @@ mustLogin();
   </div>
 
 </div>
-<link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/marquee/marquee.css">
 <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/zui/lib/uploader/zui.uploader.min.css">
 <script type="application/javascript" src="<?php static_cdn(); ?>/public/static/zui/lib/uploader/zui.uploader.min.js"></script>
-<script type="application/javascript" src="<?php static_cdn(); ?>/public/static/marquee/marquee.min.js"></script>
 <script type="application/javascript" src="<?php static_cdn(); ?>/public/static/EasyImage.js"></script>
 <script>
   // 上传控制
@@ -123,10 +121,6 @@ mustLogin();
       mime_types: [{
           title: '图片',
           extensions: '<?php echo $config['extensions']; ?>'
-        },
-        {
-          title: '图标',
-          extensions: 'ico'
         }
       ],
       prevent_duplicates: true
