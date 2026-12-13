@@ -1,0 +1,7 @@
+.git
+.gitignore
+*.md
+!README.md
+i/2*/
+admin/logs/*
+!admin/logs/.gitkeep
