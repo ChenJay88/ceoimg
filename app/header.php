@@ -37,7 +37,7 @@ if (!function_exists('read_total_json')) {
 
 <body class="container">
 	<div class="page-header">
-		<a class="ceo-brand" href="<?php echo $config['domain']; ?>/"><span class="ceo-logo">CEO</span><span class="ceo-word">CEO<em>图床</em></span></a>
+		<a class="ceo-brand" href="<?php echo $config['domain']; ?>/"><span class="ceo-logo">CEO</span><span class="ceo-word"><?php echo htmlspecialchars($config['title'] ?: 'CEO图床'); ?></span></a>
 		<div class="navbar-header">
 			<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse-EasyImage">
 				<span class="icon icon-bars"></span>

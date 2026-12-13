@@ -462,3 +462,6 @@ button[onclick*="location.reload"] { display: none !important; }
 .nav-tabs.nav-stacked { flex-direction: column; overflow: visible; }
 .nav-tabs.nav-stacked > li { margin: 0 0 6px; }
 .nav-tabs.nav-stacked > li > a { display: flex; width: 100%; }
+
+/* file card: show actions on whole-card hover */
+.card:hover .bottom-bar { opacity: 1 !important; }
