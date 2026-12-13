@@ -75,3 +75,11 @@ body{min-height:100vh}
 ul#viewjs{padding:0;margin:0;list-style:none}
 .card li{list-style:none;margin:0;padding:0}
 .listNum img{width:100%;height:220px;display:block}
+
+.bottom-bar{left:0;right:0;visibility:hidden;transition:opacity .2s}
+.card:hover .bottom-bar,.card:focus-within .bottom-bar{visibility:visible}
+@media (hover:none){.bottom-bar{opacity:1;visibility:visible}}
+
+ul#viewjs{margin-top:28px !important}
+.cards{padding-top:20px !important}
+.card{margin-top:0 !important;transform:none !important}
