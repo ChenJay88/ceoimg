@@ -9,3 +9,6 @@ admin/logs/*
 config/config.php
 config/api_key.php
 config/config.guest.php
+
+# 一键更新的本地备份（含配置/数据，勿入库、勿打进镜像）
+backups/
