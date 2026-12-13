@@ -1,7 +1,7 @@
 FROM php:8.2-apache
 # EasyImage 需要的扩展：gd（缩略图/水印）、exif、zip、intl、mbstring
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libpng-dev libjpeg-dev libfreetype6-dev libwebp-dev libzip-dev libicu-dev \
+        libpng-dev libjpeg-dev libfreetype6-dev libwebp-dev libzip-dev libicu-dev libonig-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" gd exif zip intl mbstring \
     && a2enmod rewrite headers \
