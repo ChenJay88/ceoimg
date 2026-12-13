@@ -15,6 +15,7 @@ RUN { \
     } > /usr/local/etc/php/conf.d/ceoimg.ini
 WORKDIR /var/www/html
 COPY . /var/www/html/
-RUN chown -R www-data:www-data /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
+RUN mkdir -p /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
+    && chown -R www-data:www-data /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
     && chmod -R u+rwX /var/www/html/i /var/www/html/config /var/www/html/admin/logs
 EXPOSE 80

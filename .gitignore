@@ -54,3 +54,5 @@ admin/logs/
 # config/config.guest.php
 *.bak*
 .user.ini
+
+!admin/logs/.gitkeep
