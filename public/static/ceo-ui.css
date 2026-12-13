@@ -457,3 +457,8 @@ div[style*="margin-bottom: 108px"] { margin-bottom: 0 !important; }
 
 /* 2026-12-12 hide redundant refresh buttons beside copy */
 button[onclick*="location.reload"] { display: none !important; }
+
+/* admin left menu: stacked, not horizontal pills */
+.nav-tabs.nav-stacked { flex-direction: column; overflow: visible; }
+.nav-tabs.nav-stacked > li { margin: 0 0 6px; }
+.nav-tabs.nav-stacked > li > a { display: flex; width: 100%; }
