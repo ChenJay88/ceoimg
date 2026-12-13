@@ -57,16 +57,16 @@ file_put_contents(APP_ROOT . '/config/EasyIamge.lock', '安装环境检测锁定
                     ';
                 }
                 if (!IS_WIN) {
-                    if ($quanxian !== '755' and !is_writable(APP_ROOT . $config['path'])) {
-                        echo '
-                        <p class="text-red">upload.php 文件不可执行</font>>
-                        <p class="text-red">' . $config['path'] . ' 目录可读写</font>>
-                        ';
+                    // PHP 文件只需可读即可被 Apache 执行，不要求 755
+                    if (is_readable(APP_ROOT . "/app/upload.php")) {
+                        echo '<p class="text-green">upload.php 文件可执行</p>';
                     } else {
-                        echo '
-                        <p class="text-green">upload.php 文件可执行</p>
-                        <p class="text-green">' . $config['path'] . ' 目录可读写</p>
-                        ';
+                        echo '<p class="text-red">upload.php 文件不可读</p>';
+                    }
+                    if (is_writable(APP_ROOT . $config['path'])) {
+                        echo '<p class="text-green">' . $config['path'] . ' 目录可读写</p>';
+                    } else {
+                        echo '<p class="text-red">' . $config['path'] . ' 目录不可写</p>';
                     }
                 }
 
