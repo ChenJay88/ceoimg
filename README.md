@@ -65,3 +65,9 @@ docker compose up -d --build
 ## 致谢与许可
 
 本项目是 [icret/EasyImages2.0](https://github.com/icret/EasyImages2.0) 的二次开发，保留原作者信息与上游文档（`docs/`，含上游 README）。遵循 [GPL-2.0](LICENSE)：可自由使用、修改与分发，衍生作品须同样以 GPL 开源。请勿用于违法用途，上传内容责任由站点运营者自负。
+
+## 更新
+
+```bash
+./update.sh   # 自动备份数据、拉新代码、重建容器
+```
