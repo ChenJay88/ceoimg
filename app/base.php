@@ -33,6 +33,22 @@ if (PHP_SAPI !== 'cli' && !headers_sent()) {
 define('APP_ROOT', str_replace(DIRECTORY_SEPARATOR, '/', realpath(dirname(__FILE__) . '/../')));
 // 时区设置 https://www.php.net/manual/zh/timezones.php
 require_once APP_ROOT . '/config/config.php';
+// 老用户更新时 config.php 会被保留，新功能新增的配置键可能不存在；
+// 先补默认值（已有值优先），否则后台保存时 array_intersect_key 会把新键静默丢弃
+$config = array_merge(array(
+    'site_logo' => '',
+    'site_favicon' => '',
+    's3_status' => 0,
+    's3_endpoint' => '',
+    's3_bucket' => '',
+    's3_access_key' => '',
+    's3_secret_key' => '',
+    's3_region' => 'auto',
+    's3_public_url' => '',
+    's3_path_style' => 1,
+    's3_complete_del_local' => 0,
+    's3_delloc_sync' => 1,
+), is_array($config) ? $config : array());
 empty($config['timezone']) ? date_default_timezone_set('Asia/Shanghai') : date_default_timezone_set($config['timezone']);
 // 修改内存限制 根据服务器配置选择，低于128M容易出现上传失败，你懂得图片挺占用内存的
 ini_set('memory_limit', '512M');
