@@ -455,6 +455,13 @@ auto_delete(); //定时删除
                     <input type="text" class="form-control" name="logo_text" maxlength="6" value="<?php echo htmlspecialchars($config['logo_text'] ?? ''); ?>" placeholder="如：图床">
                 </div>
                 <div class="form-group">
+                    <div class="switch switch-inline" data-toggle="tooltip" title="页头显示扫码上传入口，手机扫码打开本站上传">
+                        <input type="hidden" name="show_qr" value="0">
+                        <input type="checkbox" name="show_qr" value="1" <?php if (($config['show_qr'] ?? 1) != 0) echo 'checked="checked"'; ?>>
+                        <label style="font-weight: bold">扫码上传入口</label>
+                    </div>
+                </div>
+                <div class="form-group">
                     <label>浏览器图标 Favicon | 图片URL，留空用默认</label>
                     <input type="url" class="form-control" name="site_favicon" value="<?php echo htmlspecialchars($config['site_favicon'] ?? ''); ?>" placeholder="https://example.com/favicon.ico">
                 </div>
@@ -1640,6 +1647,13 @@ auto_delete(); //定时删除
                     <div class="form-group col-md-2">
                         <label data-toggle="tooltip" title="FTP 密码">密码</label>
                         <input type="password" class="form-control" name="ftp_pass" value="<?php echo $config['ftp_pass']; ?>" placeholder="FTP 密码">
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label data-toggle="tooltip" title="图片等二进制文件请用二进制模式">传输模式</label>
+                        <select class="form-control" name="ftp_mode">
+                            <option value="2" <?php if (($config['ftp_mode'] ?? 2) == 2) echo 'selected'; ?>>二进制</option>
+                            <option value="1" <?php if (($config['ftp_mode'] ?? 2) == 1) echo 'selected'; ?>>ASCII</option>
+                        </select>
                     </div>
                     <div class="form-group col-md-3">
                         <label data-toggle="tooltip" title="网址与图片域名一致, 末尾不加'/'">远程图片域名</label>

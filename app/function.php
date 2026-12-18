@@ -2160,7 +2160,7 @@ function any_upload($remoteFile = null, $localFile = null, $way = 'upload')
                     $ftp->mkDirRecursive($dir);
                 }
                 // 上传文件 远端->本地 模式: $config['ftp_mode']
-                $ftp->put($remoteFile, $localFile, 2);
+                $ftp->put($remoteFile, $localFile, (int) ($config['ftp_mode'] ?? 2));
             } catch (FtpException $e) {
                 error_log('ceoimg FTP sync error: ' . $e->getMessage());
             }

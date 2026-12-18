@@ -38,6 +38,8 @@ require_once APP_ROOT . '/config/config.php';
 $config = array_merge(array(
     'site_logo' => '',
     'logo_text' => '',
+    'show_qr' => 1,
+    'ftp_mode' => 2,
     'site_favicon' => '',
     's3_status' => 0,
     's3_endpoint' => '',
