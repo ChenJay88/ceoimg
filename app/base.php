@@ -37,6 +37,7 @@ require_once APP_ROOT . '/config/config.php';
 // 先补默认值（已有值优先），否则后台保存时 array_intersect_key 会把新键静默丢弃
 $config = array_merge(array(
     'site_logo' => '',
+    'logo_text' => '',
     'site_favicon' => '',
     's3_status' => 0,
     's3_endpoint' => '',

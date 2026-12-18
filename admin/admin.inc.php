@@ -451,6 +451,10 @@ auto_delete(); //定时删除
                     <input type="url" class="form-control" name="site_logo" value="<?php echo htmlspecialchars($config['site_logo'] ?? ''); ?>" placeholder="https://example.com/logo.png">
                 </div>
                 <div class="form-group">
+                    <label>文字 Logo | 无图片 Logo 时显示，留空自动取标题前 3 字</label>
+                    <input type="text" class="form-control" name="logo_text" maxlength="6" value="<?php echo htmlspecialchars($config['logo_text'] ?? ''); ?>" placeholder="如：图床">
+                </div>
+                <div class="form-group">
                     <label>浏览器图标 Favicon | 图片URL，留空用默认</label>
                     <input type="url" class="form-control" name="site_favicon" value="<?php echo htmlspecialchars($config['site_favicon'] ?? ''); ?>" placeholder="https://example.com/favicon.ico">
                 </div>
@@ -1671,7 +1675,7 @@ auto_delete(); //定时删除
                     <div class="form-group col-md-4"><label data-toggle="tooltip" title="R2: https://你的account_id.r2.cloudflarestorage.com">Endpoint</label>
                         <input type="text" class="form-control" name="s3_endpoint" value="<?php echo htmlspecialchars($config['s3_endpoint'] ?? ''); ?>" placeholder="https://<account_id>.r2.cloudflarestorage.com"></div>
                     <div class="form-group col-md-2"><label>Bucket 桶名</label>
-                        <input type="text" class="form-control" name="s3_bucket" value="<?php echo htmlspecialchars($config['s3_bucket'] ?? ''); ?>" placeholder="ceoimg-storage"></div>
+                        <input type="text" class="form-control" name="s3_bucket" value="<?php echo htmlspecialchars($config['s3_bucket'] ?? ''); ?>" placeholder="my-image-bucket"></div>
                     <div class="form-group col-md-2"><label data-toggle="tooltip" title="R2 填 auto">Region</label>
                         <input type="text" class="form-control" name="s3_region" value="<?php echo htmlspecialchars($config['s3_region'] ?? 'auto'); ?>"></div>
                     <div class="form-group col-md-4"><label data-toggle="tooltip" title="R2 自定义域名或 r2.dev 公开地址，末尾不加 /">公开访问域名</label>

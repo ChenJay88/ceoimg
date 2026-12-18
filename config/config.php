@@ -4,6 +4,7 @@
 $config = array(
 	'title' => 'CEO图床',
 	'site_logo' => '',
+	'logo_text' => '', // 文字 Logo（无图片 Logo 时显示），留空自动取网站标题前 3 个字
 	'show_qr' => 1,
 	'site_favicon' => '',
 	'keywords' => '图床,免费图床,图片托管,在线图床,图片直链,Markdown图床',

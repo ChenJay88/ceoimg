@@ -37,7 +37,7 @@ if (!function_exists('read_total_json')) {
 
 <body class="container">
 	<div class="page-header">
-		<a class="ceo-brand" href="<?php echo $config['domain']; ?>/"><?php if (!empty($config['site_logo'])): ?><img class="ceo-logo-img" src="<?php echo htmlspecialchars($config['site_logo']); ?>" alt="logo" style="height:32px;width:32px;object-fit:contain;border-radius:8px"><?php else: ?><span class="ceo-logo">CEO</span><?php endif; ?><span class="ceo-word"><?php echo htmlspecialchars($config['title'] ?: 'CEO图床'); ?></span></a>
+		<a class="ceo-brand" href="<?php echo $config['domain']; ?>/"><?php if (!empty($config['site_logo'])): ?><img class="ceo-logo-img" src="<?php echo htmlspecialchars($config['site_logo']); ?>" alt="logo" style="height:32px;width:32px;object-fit:contain;border-radius:8px"><?php else: ?><span class="ceo-logo"><?php $logoText = trim($config['logo_text'] ?? ''); if ($logoText === '') $logoText = mb_substr(trim($config['title'] ?? '') ?: '图床', 0, 3); echo htmlspecialchars($logoText, ENT_QUOTES, 'UTF-8'); ?></span><?php endif; ?><span class="ceo-word"><?php echo htmlspecialchars($config['title'] ?: '图床'); ?></span></a>
 		<div class="navbar-header">
 			<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse-EasyImage">
 				<span class="icon icon-bars"></span>
