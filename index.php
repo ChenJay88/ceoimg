@@ -7,7 +7,7 @@ mustLogin();
 ?>
 <div class="ceo-hero">
   <h1>传图片，拿直链</h1>
-  <p>拖进来 → 上传 → 复制链接，<?php echo empty($config['mustLogin']) ? '免注册' : '登录后上传'; ?> · 单张最大 <?php echo round($config['maxSize']/1048576); ?>MB</p>
+  <p>拖进来 / Ctrl+V 粘贴 → 上传 → 复制链接，<?php echo empty($config['mustLogin']) ? '免注册' : '登录后上传'; ?> · 单张最大 <?php echo round($config['maxSize']/1048576); ?>MB</p>
 </div>
 <div class="ceo-features">
   <div class="ceo-feature"><strong><?php echo empty($config['mustLogin']) ? '免注册' : '登录上传'; ?></strong><span><?php echo empty($config['mustLogin']) ? '打开就能传' : '账号登录后使用'; ?></span></div>
@@ -20,7 +20,7 @@ mustLogin();
       <div class="content"></div>
       <button type="button" class="close">x</button>
     </div>
-    <div class="uploader-files file-list file-list-lg file-rename-by-click" data-drag-placeholder="拖拽图片到这里，或点击选择" style="min-height: 188px; border-style: dashed;"></div>
+    <div class="uploader-files file-list file-list-lg file-rename-by-click" data-drag-placeholder="拖拽图片到这里，或点击选择，或 Ctrl+V 粘贴上传" style="min-height: 188px; border-style: dashed;"></div>
     <div class="uploader-actions">
       <button type="button" class="btn btn-link uploader-btn-browse"><i class="icon icon-plus"></i> 选择文件</button>
       <button type="button" class="btn btn-link uploader-btn-start"><i class="icon icon-cloud-upload"></i> 开始上传</button>
@@ -190,6 +190,54 @@ mustLogin();
         return;
       }
     },
+  });
+
+
+  // Ctrl+V 粘贴上传：剪贴板里的图片直接加入上传队列并自动开始上传
+  document.addEventListener('paste', function(e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+    var cd = e.clipboardData || window.clipboardData;
+    if (!cd) return;
+    var files = [];
+    if (cd.files && cd.files.length) {
+      for (var i = 0; i < cd.files.length; i++) {
+        if (cd.files[i].type.indexOf('image/') === 0) files.push(cd.files[i]);
+      }
+    } else if (cd.items) {
+      for (var j = 0; j < cd.items.length; j++) {
+        if (cd.items[j].kind === 'file' && cd.items[j].type.indexOf('image/') === 0) {
+          var f = cd.items[j].getAsFile();
+          if (f) files.push(f);
+        }
+      }
+    }
+    if (!files.length) return;
+    e.preventDefault();
+    var up = $('#upShowID').data('zui.uploader');
+    var pl = up && up.plupload;
+    if (!pl || !pl.addFile) return;
+    var added = 0;
+    files.forEach(function(file, idx) {
+      var ext = (file.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('+xml', '');
+      var name = file.name;
+      if (!name || /^image\.(png|jpe?g|gif|webp|bmp)$/i.test(name)) {
+        var d = new Date();
+        var pad = function(n) { return (n < 10 ? '0' : '') + n; };
+        name = 'paste-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
+               '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) +
+               (files.length > 1 ? '-' + (idx + 1) : '') + '.' + ext;
+        try { file = new File([file], name, {type: file.type}); } catch (err) {}
+      }
+      pl.addFile(file);
+      added++;
+    });
+    if (added) {
+      new $.zui.Messager('已粘贴 ' + added + ' 张图片，开始上传', {
+        type: 'primary', placement: 'top', time: 2000, icon: 'paste'
+      }).show();
+      setTimeout(function() { try { pl.start(); } catch (err) {} }, 100);
+    }
   });
 
   // 重置：清空上传队列与全部链接文本框，不刷新页面即可重新上传
