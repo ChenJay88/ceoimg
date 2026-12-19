@@ -54,6 +54,26 @@ if ($config['notice_status'] > 0) : ?>
     <?php endif; ?>
   </p>
 </footer>
+<?php if (!empty($config['donate_wechat_qr']) || !empty($config['donate_alipay_qr'])): ?>
+<button id="donateBtn" style="position:fixed;right:16px;bottom:56px;z-index:999;background:#d6336c;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer">❤ 打赏</button>
+<div id="donateModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:16px;padding:22px;text-align:center;width:min(94vw,520px);max-height:88vh;overflow-y:auto;box-sizing:border-box">
+    <div style="font-weight:700;font-size:17px;margin-bottom:6px">为爱发电，欢迎打赏支持 ❤</div>
+    <div style="font-size:13px;color:#666;margin-bottom:14px">服务器和存储都是自费，感谢支持</div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <?php if (!empty($config['donate_wechat_qr'])): ?><div><img src="<?php echo htmlspecialchars($config['donate_wechat_qr'], ENT_QUOTES, 'UTF-8'); ?>" style="width:220px;max-width:42vw;height:auto;border-radius:12px;display:block;cursor:zoom-in" alt="微信打赏" onclick="window.open(this.src)"><div style="font-size:13px;margin-top:4px">微信</div></div><?php endif; ?>
+      <?php if (!empty($config['donate_alipay_qr'])): ?><div><img src="<?php echo htmlspecialchars($config['donate_alipay_qr'], ENT_QUOTES, 'UTF-8'); ?>" style="width:220px;max-width:42vw;height:auto;border-radius:12px;display:block;cursor:zoom-in" alt="支付宝打赏" onclick="window.open(this.src)"><div style="font-size:13px;margin-top:4px">支付宝</div></div><?php endif; ?>
+    </div>
+    <button id="donateClose" class="btn" style="margin-top:16px">关闭</button>
+  </div>
+</div>
+<script>
+document.getElementById('donateBtn').onclick=function(){document.getElementById('donateModal').style.display='flex';};
+document.getElementById('donateClose').onclick=function(){document.getElementById('donateModal').style.display='none';};
+document.getElementById('donateModal').onclick=function(e){if(e.target===this)this.style.display='none';};
+</script>
+<?php endif; ?>
+
 <script type="application/javascript" src="<?php static_cdn(); ?>/public/static/qrcode/qrcode.min.js"></script>
 <script type="application/javascript" src="<?php static_cdn(); ?>/public/static/nprogress/nprogress.min.js"></script>
 <script>
