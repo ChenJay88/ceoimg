@@ -86,3 +86,11 @@ services:
 chmod +x update.sh  # 首次需给执行权限
 ./update.sh         # 自动备份数据、拉新代码、重建容器
 ```
+
+## 打赏支持
+
+为爱发电，服务器和存储都是自费。如果这个图床帮到你，欢迎扫码打赏 ❤
+
+| 微信 | 支付宝 |
+|---|---|
+| ![微信打赏](https://ceoimg.com/i/2026/12/20/a1oajr.png) | ![支付宝打赏](https://ceoimg.com/i/2026/12/20/a1idvr.jpg) |
