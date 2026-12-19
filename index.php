@@ -20,7 +20,7 @@ mustLogin();
       <div class="content"></div>
       <button type="button" class="close">x</button>
     </div>
-    <div class="uploader-files file-list file-list-lg file-rename-by-click" data-drag-placeholder="拖拽图片到这里，或点击选择，或 Ctrl+V 粘贴上传" style="min-height: 188px; border-style: dashed;"></div>
+    <div class="uploader-files file-list file-list-lg file-rename-by-click" data-drag-placeholder="拖拽或点击选择图片" style="min-height: 188px; border-style: dashed;"></div>
     <div class="uploader-actions">
       <button type="button" class="btn btn-link uploader-btn-browse"><i class="icon icon-plus"></i> 选择文件</button>
       <button type="button" class="btn btn-link uploader-btn-start"><i class="icon icon-cloud-upload"></i> 开始上传</button>
