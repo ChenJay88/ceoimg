@@ -20,7 +20,7 @@
 ```yaml
 services:
   ceoimg:
-    image: ghcr.io/chenjay88/ceoimg:latest
+    image: 52799chen/ceoimg:latest
     container_name: ceoimg
     restart: unless-stopped
     ports:
