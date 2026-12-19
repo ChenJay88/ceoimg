@@ -15,11 +15,25 @@
 
 ## 快速开始（Docker，推荐）
 
-```bash
-git clone https://github.com/ChenJay88/ceoimg.git
-cd ceoimg
-docker compose up -d --build
+直接拉预构建镜像（amd64/arm64 都有），不用下载源码。把下面保存为 `docker-compose.yml`，执行 `docker compose up -d`；NAS 上粘进 Docker 的 Compose 创建项目也能用：
+
+```yaml
+services:
+  ceoimg:
+    image: ghcr.io/chenjay88/ceoimg:latest
+    container_name: ceoimg
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./i:/var/www/html/i
+      - ./config:/var/www/html/config
+      - ./admin/logs:/var/www/html/admin/logs
+    environment:
+      - TZ=Asia/Shanghai
 ```
+
+`i`（图片）、`config`（配置）、`admin/logs`（日志）三个文件夹会自动生成，首次启动会自动写入默认配置。
 
 打开 `http://你的服务器IP:8080` 即可。**⚠️ 立即访问 `/admin/` 修改默认密码（admin / admin@123），并在后台把域名改成你自己的，再对外公开。**图片与配置通过 volume 持久化在 `./i` 与 `./config`。
 
