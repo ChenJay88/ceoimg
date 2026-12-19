@@ -1,6 +1,6 @@
 services:
   ceoimg:
-    build: .
+    image: ghcr.io/chenjay88/ceoimg:latest
     container_name: ceoimg
     restart: unless-stopped
     environment:
