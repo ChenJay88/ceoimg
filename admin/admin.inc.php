@@ -455,6 +455,14 @@ auto_delete(); //定时删除
                     <input type="text" class="form-control" name="logo_text" maxlength="6" value="<?php echo htmlspecialchars($config['logo_text'] ?? ''); ?>" placeholder="如：图床">
                 </div>
                 <div class="form-group">
+                    <label>打赏码·微信 | 收款码图片链接，留空不显示</label>
+                    <input type="text" class="form-control" name="donate_wechat_qr" value="<?php echo htmlspecialchars($config['donate_wechat_qr'] ?? ''); ?>" placeholder="https://example.com/wechat-qr.png">
+                </div>
+                <div class="form-group">
+                    <label>打赏码·支付宝 | 收款码图片链接，留空不显示</label>
+                    <input type="text" class="form-control" name="donate_alipay_qr" value="<?php echo htmlspecialchars($config['donate_alipay_qr'] ?? ''); ?>" placeholder="https://example.com/alipay-qr.png">
+                </div>
+                <div class="form-group">
                     <div class="switch switch-inline" data-toggle="tooltip" title="页头显示扫码上传入口，手机扫码打开本站上传">
                         <input type="hidden" name="show_qr" value="0">
                         <input type="checkbox" name="show_qr" value="1" <?php if (($config['show_qr'] ?? 1) != 0) echo 'checked="checked"'; ?>>
