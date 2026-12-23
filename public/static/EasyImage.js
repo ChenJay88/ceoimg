@@ -1,5 +1,5 @@
 /**
- * 来自于copy_btn.js paste.js合并
+ * 来自于copy_btn.js
  * 简单图床-复制链接
  * 2023-04-20
  * @param {*} copyID  传入的ID
@@ -44,75 +44,7 @@ function uploadCopy(copyID, loadClass) {
     }, 666);
 }
 
-/** 粘贴上传 2023-01-30 */
-(function () {
-    document.addEventListener('paste', function (e) {
-        var items = ((e.clipboardData || window.clipboardData).items) || [];
-        console.log(e)
-        var file = null;
-        $("#upShowID").addClass("load-indicator loading"); // 增加正在上传状态 2-1
-        if (items && items.length) {
-            for (var i = 0; i < items.length; i++) {
-                if (items[i].type.indexOf('image') !== -1) {
-                    file = items[i].getAsFile();
-                    break;
-                }
-            }
-        }
-
-        // 未找到图片
-        if (!file) {
-            $("#upShowID").removeClass("load-indicator loading"); // 移除正在上传状态 2-2
-            $.zui.messager.show('粘贴内容非图片!', { icon: 'bell', time: 3000, type: 'danger', placement: 'top' }); return;
-        }
-
-        var formData = new FormData();
-        formData.append('file', file);
-        formData.append('sign', new Date().getTime() / 1000 | 0);
-        var xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState === 1) {
-                $.zui.messager.show('粘贴上传中...', { icon: 'bell', time: 3000, type: 'primary', placement: 'top' });
-            }
-        }
-
-        xhr.onload = function () {
-            var obj = JSON.parse(this.responseText);
-            if (obj.code === 200) {
-                $("#links").append(obj.url + "\r\n");
-                $("#bbscode").append("[img]" + obj.url + "[/img]\r\n");
-                $("#markdown").append("![" + obj.srcName + "](" + obj.url + ")\r\n");
-                $("#html").append('&lt;img src="' + obj.url + '" alt="' + obj.srcName + '" /&gt;\r\n');
-                $("#thumb").append(obj.thumb + "\r\n");
-                $("#del").append(obj.del + "\r\n");
-                // 上传成功提示 原始文件名称obj.srcName + 提示
-                $.zui.messager.show('粘贴上传成功', { icon: 'bell', time: 4000, type: 'success', placement: 'top' });
-                // 移除正在上传状态 2-3
-                $("#upShowID").removeClass("load-indicator loading");
-
-                try { // 储存上传记录
-                    console.log('history localStorage success');
-                    $.zui.store.set(obj.srcName, obj)
-                } catch (err) {
-                    // 存储上传记录失败提示
-                    $.zui.messager.show('存储上传记录失败' + err, { icon: 'bell', time: 4000, type: 'danger', placement: 'top' });
-                    console.log('history localStorage failed:' + err);
-                }
-            } else {
-                $("#upShowID").removeClass("load-indicator loading"); // 移除正在上传状态 2-4
-                $.zui.messager.show(obj.message, { icon: 'bell', time: 4000, type: 'danger', placement: 'top' });
-            }
-        };
-
-        xhr.onerror = function () {
-            $("#upShowID").removeClass("load-indicator loading"); // 移除正在上传状态 2-5
-            $.zui.messager.show('因网络问题导致的上传失败...', { icon: 'bell', time: 4000, type: 'primary', placement: 'top' });
-        };
-        xhr.open('POST', 'app/upload.php', true);
-        xhr.send(formData);
-    });
-})();
-
+/* 粘贴上传由首页上传队列统一处理（index.php），此处不再重复监听，避免一次粘贴上传两次 */
 
 /** 检测浏览器是否支持cookie */
 if (navigator.cookieEnabled === false) {
