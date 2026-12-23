@@ -233,7 +233,7 @@ if ($config['ad_top']) echo $config['ad_top_info'];
         </div>
     </div>
 <?php endif; ?>
-<script type="application/javascript" src="<?php static_cdn(); ?>/public/static/EasyImage.js"></script>
+<script type="application/javascript" src="<?php static_cdn(); ?>/public/static/EasyImage-20261224.js"></script>
 <script type="application/javascript" src="<?php static_cdn(); ?>/public/static/zui/lib/imgready/imgready.min.js"></script>
 <script type="application/javascript" src="<?php static_cdn(); ?>/public/static/zui/lib/clipboard/clipboard.min.js"></script>
 <!-- <script type="application/javascript" src="https://fastly.jsdelivr.net/gh/icret/EasyImages2.0@2.6.5/public/static/exif/exif.js"></script> -->
