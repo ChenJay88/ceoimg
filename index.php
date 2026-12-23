@@ -89,7 +89,7 @@ mustLogin();
 </div>
 <link rel="stylesheet" href="<?php static_cdn(); ?>/public/static/zui/lib/uploader/zui.uploader.min.css">
 <script type="application/javascript" src="<?php static_cdn(); ?>/public/static/zui/lib/uploader/zui.uploader.min.js"></script>
-<script type="application/javascript" src="<?php static_cdn(); ?>/public/static/EasyImage.js"></script>
+<script type="application/javascript" src="<?php static_cdn(); ?>/public/static/EasyImage-20261224.js"></script>
 <script>
   // 上传控制
   $('#upShowID').uploader({
