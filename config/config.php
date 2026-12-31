@@ -64,6 +64,7 @@ $config = array(
 	'thumbnail_w' => 258,
 	'thumbnail_h' => 258,
 	'imgConvert' => '',
+	'reencode' => 1, // 上传后同格式重编码 jpg/png（剥离内嵌载荷/EXIF），0 关闭；已设置 imgConvert 时以转换为准
 	'maxWidth' => 10240,
 	'maxHeight' => 10240,
 	'minWidth' => 5,
