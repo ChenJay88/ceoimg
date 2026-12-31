@@ -76,6 +76,22 @@ services:
 | `config/` | 站点配置、API Token、上传账号 |
 | `i/` | 图片存储目录（按年/月/日） |
 
+## 常见问题
+
+### 大图上传失败、小图正常（500 错误）
+
+症状：小图片能传，超过约 1MB 的图片上传失败，Nginx 错误日志出现 `open() "/var/lib/nginx/body/..." failed (13: Permission denied)`。
+
+原因：Nginx 接收大请求体时要把内容暂存到 `client_body_temp_path`（宝塔默认 `/var/lib/nginx/body`），该目录属主与 Nginx 工作进程用户不一致（如属主 www-data、进程用户 www 且权限 700）时写入被拒，返回 500。小请求走内存缓冲区，不受影响。
+
+修复：把临时目录属主改成 Nginx 工作进程用户（宝塔一般是 www）：
+
+```bash
+chown -R www:www /var/lib/nginx/body /var/lib/nginx/proxy /var/lib/nginx/fastcgi /var/lib/nginx/uwsgi /var/lib/nginx/scgi
+```
+
+改完无需重启 Nginx，重新上传即可。
+
 ## 致谢与许可
 
 本项目是 [icret/EasyImages2.0](https://github.com/icret/EasyImages2.0) 的二次开发，保留原作者信息与上游文档（`docs/`，含上游 README）。遵循 [GPL-2.0](LICENSE)：可自由使用、修改与分发，衍生作品须同样以 GPL 开源。请勿用于违法用途，上传内容责任由站点运营者自负。
