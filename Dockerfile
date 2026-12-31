@@ -20,9 +20,14 @@ COPY . /var/www/html/
 RUN mkdir -p /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
     && chown -R www-data:www-data /var/www/html/i /var/www/html/config /var/www/html/admin/logs \
     && chmod -R u+rwX /var/www/html/i /var/www/html/config /var/www/html/admin/logs
-# 默认配置模板另存一份，首次启动时 entrypoint 用它初始化空的 config 卷
+# 默认配置模板（config/*.default.php，不被 .dockerignore 排除）另存一份，
+# 首次启动时 entrypoint 用它生成正式配置；真实配置绝不进镜像。
+# 模板缺失时构建直接失败，避免再次打出首次启动必挂的镜像。
 RUN mkdir -p /usr/local/share/ceoimg-defaults/config \
-    && cp -a /var/www/html/config/. /usr/local/share/ceoimg-defaults/config/
+    && cp -a /var/www/html/config/. /usr/local/share/ceoimg-defaults/config/ \
+    && test -f /usr/local/share/ceoimg-defaults/config/config.default.php \
+    && test -f /usr/local/share/ceoimg-defaults/config/api_key.default.php \
+    && test -f /usr/local/share/ceoimg-defaults/config/config.guest.default.php
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 ENTRYPOINT ["docker-entrypoint.sh"]
