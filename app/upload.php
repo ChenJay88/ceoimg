@@ -33,9 +33,10 @@ if (empty($_FILES['file'])) {
     ));
 }
 
-// sign : 前端生成的时间戳 time() - $_POST['sign'] = 从选择文件到上传完毕的耗费时间
+// sign : 前端生成的时间戳，仅作时效窗口校验（无密钥，不构成鉴权；游客上传本就开放，
+// 改 session CSRF 会破坏无状态调用方，故保留时间戳方案但补双向窗口，未来时间戳同样拒绝）
 $uploadSign = isset($_POST['sign']) ? (int) $_POST['sign'] : 0;
-if ($uploadSign <= 0 || time() - $uploadSign > 12306) {
+if ($uploadSign <= 0 || abs(time() - $uploadSign) > 12306) {
     exit(json_encode(
         array(
             "result"  => "failed",
@@ -77,12 +78,20 @@ if ($config['ip_upload_counts'] > 0 && !is_who_login('status')) {
 }
 
 // 分片上传
+$chunkMergedFile = null;
 if ($config['chunks']) {
     $chunk = chunk(isset($_POST['name']) ? $_POST['name'] : '');
+    $chunkMergedFile = $chunk;
     $handle = new Upload($chunk, 'zh_CN');
 } else {
     $handle = new Upload($_FILES['file'], 'zh_CN');
 }
+// 分片合并文件校验失败时必须清理，不能留在 Web 可达的 cache 目录
+$cleanupChunk = function () use ($chunkMergedFile) {
+    if ($chunkMergedFile !== null && is_file($chunkMergedFile)) {
+        @unlink($chunkMergedFile);
+    }
+};
 
 if ($handle->uploaded) {
     // 允许上传的mime类型
@@ -94,6 +103,7 @@ if ($handle->uploaded) {
     $allowedExtensions = array_values(array_filter(array_map('trim', explode(',', strtolower((string) ($config['extensions'] ?? ''))))));
     $srcExtension = strtolower((string) $handle->file_src_name_ext);
     if ($allowedExtensions === array() || !in_array($srcExtension, $allowedExtensions, true)) {
+        $cleanupChunk();
         exit(json_encode(
             array(
                 "result"  => "failed",
@@ -107,6 +117,7 @@ if ($handle->uploaded) {
     // 检查 SVG 是否包含脚本/事件/外部引用（扩展名统一小写，避免 .SVG 绕过）
     if (strtolower((string) $handle->file_src_name_ext) === 'svg') {
         if (!is_safe_svg($handle->file_src_pathname)) {
+            $cleanupChunk();
             exit(json_encode(
                 array(
                     "result"  => "failed",
@@ -133,6 +144,15 @@ if ($handle->uploaded) {
     // 2023-01-06 转换图片为指定格式 只转换非webp格式和非动态图片
     if ($handle->file_src_name_ext !== 'webp' && !isGifAnimated($handle->file_src_pathname)) {
         $handle->image_convert = $config['imgConvert'];
+    }
+    // 安全：默认同格式重编码 jpg/png，剥离内嵌脚本/HTML 载荷与 EXIF（polyglot 原样落盘问题）。
+    // 动图（gif/webp）与 svg/ico 等不处理；已设置 imgConvert 时转换本身即重编码，不重复。
+    // 代价：jpg 按 compress_ratio 质量重压、EXIF 丢失，可在后台关闭（reencode=0）。
+    if (empty($handle->image_convert) && !empty($config['reencode'] ?? 1)) {
+        $reencodeMap = array('jpg' => 'jpg', 'jpeg' => 'jpg', 'png' => 'png');
+        if (isset($reencodeMap[$srcExtension]) && !is_Gif_Webp_Animated($handle->file_src_pathname)) {
+            $handle->image_convert = $reencodeMap[$srcExtension];
+        }
     }
     // 2023-01-06 PNG 图像的压缩级别，介于 1（快速但大文件）和 9（慢但较小文件）之间
     $handle->png_compression = 9 - round($config['compress_ratio'] / 11.2);
@@ -184,6 +204,7 @@ if ($handle->uploaded) {
             $after_upload_file_md5 = md5_file($handle->file_dst_pathname);
             if (stristr($config['md5_blacklist'], $befor_upload_file_md5) || stristr($config['md5_blacklist'], $after_upload_file_md5)) {
                 if (file_exists($handle->file_dst_pathname)) unlink($handle->file_dst_pathname);
+                $cleanupChunk();
                 exit(json_encode(
                     array(
                         "result"  => "failed",
@@ -253,6 +274,7 @@ if ($handle->uploaded) {
             // 'log' => $handle->log, // 仅用作调试用
         );
         unset($handle);
+        $cleanupChunk();
         exit(json_encode($reJson, JSON_UNESCAPED_UNICODE));
     }
 

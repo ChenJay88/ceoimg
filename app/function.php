@@ -300,6 +300,69 @@ function easyimage_password_verify($submitted, $stored)
 }
 
 /**
+ * 登录失败限速（无数据库，文件计数）：按 IP+账号记录连续失败次数，
+ * 5 次起临时锁定，锁定时长指数增长（30s 起，上限 1 小时）；成功即清零。
+ * 记录存 admin/logs/login_throttle/（已 gitignore），文件名取哈希不落明文账号/IP。
+ */
+function _login_throttle_file($user)
+{
+    $dir = APP_ROOT . '/admin/logs/login_throttle';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+    return $dir . '/' . hash('sha256', real_ip() . '|' . strtolower((string) $user)) . '.json';
+}
+
+function _login_throttle_read($file)
+{
+    $data = @file_get_contents($file);
+    $state = $data !== false ? json_decode($data, true) : null;
+    return is_array($state) ? $state : array('fails' => 0, 'lock_until' => 0, 'last' => 0);
+}
+
+/** @return int 剩余锁定秒数，0 表示未锁定 */
+function _login_throttle_locked($user)
+{
+    $state = _login_throttle_read(_login_throttle_file($user));
+    return max(0, (int) ($state['lock_until'] ?? 0) - time());
+}
+
+function _login_throttle_fail($user)
+{
+    $file = _login_throttle_file($user);
+    $fp = @fopen($file, 'c+');
+    if ($fp === false) {
+        return;
+    }
+    flock($fp, LOCK_EX);
+    $state = json_decode((string) stream_get_contents($fp), true);
+    if (!is_array($state)) {
+        $state = array('fails' => 0, 'lock_until' => 0, 'last' => 0);
+    }
+    // 距上次失败超过 1 小时视为新一轮，计数清零
+    if (time() - (int) ($state['last'] ?? 0) > 3600) {
+        $state['fails'] = 0;
+    }
+    $state['fails'] = (int) $state['fails'] + 1;
+    $state['last'] = time();
+    if ($state['fails'] >= 5) {
+        $state['lock_until'] = time() + min(3600, 30 * (2 ** min(7, $state['fails'] - 5)));
+    }
+    ftruncate($fp, 0);
+    rewind($fp);
+    fwrite($fp, json_encode($state));
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    // 失败响应固定延迟，拖慢在线爆破（bcrypt 本身已有耗时，此处再叠加）
+    usleep(500000);
+}
+
+function _login_throttle_clear($user)
+{
+    @unlink(_login_throttle_file($user));
+}
+
+/**
  * 2023-01-06 校验登录
  * @param $user String 登录用户名
  * @param $password 登录密码
@@ -340,6 +403,11 @@ function _login($user = null, $password = null)
     }
     $user = strip_tags($user);
     $password = strip_tags($password);
+    // 登录限速：连续失败 5 次起临时锁定（指数增长，上限 1 小时）
+    $lockedFor = _login_throttle_locked($user);
+    if ($lockedFor > 0) {
+        return json_encode(array('code' => 400, 'level' => 0, 'messege' => '登录尝试过多，请 ' . $lockedFor . ' 秒后再试'));
+    }
     $configuredUser = (string) ($config['user'] ?? '');
     $configuredPassword = (string) ($config['password'] ?? '');
     // 是否管理员（先恒定时间比对用户名，再以口令校验函数比对密码；仅接受 bcrypt）
@@ -347,6 +415,7 @@ function _login($user = null, $password = null)
     if ($configuredUser !== '' && $configuredPassword !== '' && hash_equals($configuredUser, $user)) {
         $accountKnown = true;
         if (easyimage_password_verify($password, $configuredPassword)) {
+            _login_throttle_clear($user);
             return _login_session($user, 1, '管理员登录成功');
         }
     }
@@ -359,6 +428,7 @@ function _login($user = null, $password = null)
             if (($guestConfig[$user]['expired'] ?? 0) < time()) {
                 return json_encode(array('code' => 400, 'level' => 0, 'messege' => $user . '账号已过期'));
             }
+            _login_throttle_clear($user);
             return _login_session($user, 2, $user . '用户登录成功');
         }
     }
@@ -367,6 +437,7 @@ function _login($user = null, $password = null)
     if (!$accountKnown) {
         easyimage_password_verify($password !== '' ? $password : 'x', EASYIMAGE_TIMING_DUMMY_BCRYPT);
     }
+    _login_throttle_fail($user);
     return json_encode(array('code' => 400, 'level' => 0, 'messege' => '账号或密码错误'));
 }
 
@@ -593,7 +664,8 @@ function imgName($source = null)
     switch ($config['imgName'] ?? 'default') {
 
         case "default":
-            return base_convert(date('His') . mt_rand(1001, 9999), 10, 36); // 将上传时间+随机数转换为36进制 例：vx77yu
+            // 安全：64 位随机串。旧写法（时分秒+4位随机数）同一秒仅约 9000 种，可批量枚举他人图片
+            return bin2hex(random_bytes(8));
             break;
         case "source":
             // 以上传文件名称 例：微信图片_20211228214754
@@ -638,7 +710,7 @@ function imgName($source = null)
             return easyimage_uuid(); // uuid
             break;
         default:
-            return base_convert(date('His') . mt_rand(1001, 9999), 10, 36); // 将上传时间+随机数转换为36进制 例：vx77yu
+            return bin2hex(random_bytes(8));
     }
 }
 
@@ -2203,13 +2275,15 @@ function any_upload($remoteFile = null, $localFile = null, $way = 'upload')
 
 /**
  * 分片上传
+ * 安全：扩展名白名单先行校验（与正常上传一致）；分片数与合并总大小受 maxSize 约束；
+ * 临时目录与合并文件均用不可预测名，合并文件不保留用户文件名（防 shell.php 落盘）；
+ * 校验/合并失败清理残留，过期分片目录顺带回收。
  * @param $target_name 名称
- * @return string 合并后的文件绝对路径
+ * @return string 合并后的文件绝对路径（未合并完成时返回尚不存在的预期路径）
  */
 function chunk($target_name)
 {
     global $config;
-    // 分片名只能为扁平名，旧写法直接拼接 $_POST['name']，存在路径穿越与写非预期位置风险
     if (is_array($target_name)) {
         die('Invalid input');
     }
@@ -2217,44 +2291,74 @@ function chunk($target_name)
     if ($target_name === '' || $target_name === '.' || $target_name === '..' || strpos($target_name, "\0") !== false) {
         die('Invalid input');
     }
+    // 扩展名白名单（与 app/upload.php 一致）：不合规的分片连临时目录都不建
+    $extension = strtolower(pathinfo($target_name, PATHINFO_EXTENSION));
+    $allowedExtensions = array_values(array_filter(array_map('trim', explode(',', strtolower((string) ($config['extensions'] ?? ''))))));
+    if ($extension === '' || $allowedExtensions === array() || !in_array($extension, $allowedExtensions, true)) {
+        die('Invalid input');
+    }
+    $maxSize = max(1, (int) ($config['maxSize'] ?? 52428800));
     $path = $config['path'] ?? '';
-    // 分片缓存根目录（新装站点可能尚未创建 cache 目录）
     $cache_dir = APP_ROOT . $path . 'cache/';
-    // 分片缓存目录
-    $temp_dir = $cache_dir . $target_name . '/';
-    // 分片合并后的文件
-    $target_file = $cache_dir . $target_name;
-    // 储存分片
+    if (!is_dir($cache_dir)) mkdir($cache_dir, 0755, true);
+    // 过期分片回收：chunk_* 临时目录超过 24 小时未更新即删除（缩略图缓存不受影响）
+    foreach (glob($cache_dir . 'chunk_*', GLOB_ONLYDIR) ?: array() as $stale) {
+        if (filemtime($stale) < time() - 86400) {
+            deldir($stale);
+        }
+    }
+    // 临时目录名取文件名+IP 哈希：同名并发互不覆盖，也猜不到路径
+    $temp_dir = $cache_dir . 'chunk_' . hash('sha256', $target_name . '|' . real_ip()) . '/';
+    // 合并文件随机名 + 已校验扩展名，绝不保留用户提供的文件名
+    $target_file = $cache_dir . bin2hex(random_bytes(16)) . '.' . $extension;
     if (!is_dir($temp_dir)) mkdir($temp_dir, 0755, true);
-    // 检查分片参数（$_REQUEST 键可能不存在，先取再判）
     $chunk = $_REQUEST['chunk'] ?? null;
     $chunks = $_REQUEST['chunks'] ?? null;
-    if (!is_numeric($chunk) || !is_numeric($chunks) || (int) $chunks < 1) {
+    if (!is_numeric($chunk) || !is_numeric($chunks)) {
         die('Invalid input');
     }
     $chunk = (int) $chunk;
     $chunks = (int) $chunks;
-    // 移动缓存分片（分片文件缺失时不再继续，避免后续合并出空文件）
+    // 分片数上限：按配置分片大小推导（留一倍余量），绝对上限 10000
+    $chunkSize = max(1, (int) ($config['chunks'] ?? 0));
+    $maxChunks = min(10000, max(2, (int) ceil($maxSize / $chunkSize) * 2));
+    if ($chunks < 1 || $chunks > $maxChunks || $chunk < 0 || $chunk >= $chunks) {
+        deldir($temp_dir);
+        die('Invalid input');
+    }
     if (!isset($_FILES['file']['tmp_name']) || !is_uploaded_file($_FILES['file']['tmp_name'])
+        || (int) ($_FILES['file']['size'] ?? 0) > $maxSize
         || !move_uploaded_file($_FILES['file']['tmp_name'], $temp_dir . $chunk)) {
         die('Invalid input');
     }
-    // 合并分片
-    if ($chunk === $chunks - 1) { // 最后一个分片
-        // 旧写法 fopen($target_name) 用相对路径（落到当前工作目录），且先 mkdir 了同名目录导致 fopen 必败
-        if (!is_dir($cache_dir)) mkdir($cache_dir, 0755, true);
-        $handle = @fopen($target_file, 'w');
+    if ($chunk === $chunks - 1) { // 最后一个分片，合并
+        $handle = @fopen($target_file, 'xb');
         if ($handle === false) {
+            deldir($temp_dir);
             die('Invalid input');
         }
+        $total = 0;
         for ($i = 0; $i < $chunks; $i++) {
             $piece = $temp_dir . $i;
-            if (is_file($piece)) {
-                fwrite($handle, (string) file_get_contents($piece));
+            if (!is_file($piece)) { // 缺片：不产出残缺文件
+                fclose($handle);
+                @unlink($target_file);
+                deldir($temp_dir);
+                die('Invalid input');
             }
+            $total += (int) filesize($piece);
+            if ($total > $maxSize) { // 合并总大小超限：清理并拒绝
+                fclose($handle);
+                @unlink($target_file);
+                deldir($temp_dir);
+                die('Invalid input');
+            }
+            $in = fopen($piece, 'rb');
+            stream_copy_to_stream($in, $handle);
+            fclose($in);
         }
         fclose($handle);
-        deldir($temp_dir); // 删除临时目录
+        deldir($temp_dir);
     }
     return $target_file;
 }
