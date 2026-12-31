@@ -533,7 +533,7 @@ auto_delete(); //定时删除
                     <div class="form-group col-md-2">
                         <label>上传文件的命名方式</label>
                         <select class="chosen-select form-control" name="imgName">
-                            <option value="default" <?php if ($config['imgName'] == 'default') echo 'selected'; ?>>默认 - 36进制时间+随机数 >> vx77yu</option>
+                            <option value="default" <?php if ($config['imgName'] == 'default') echo 'selected'; ?>>默认 - 随机串（防枚举） >> 9f2ac41bd807e3a1</option>
                             <option value="date" <?php if ($config['imgName'] == 'date') echo 'selected'; ?>>时间 >> 192704</option>
                             <option value="unix" <?php if ($config['imgName'] == 'unix') echo 'selected'; ?>>Unix >> 1635074840</option>
                             <option value="crc32" <?php if ($config['imgName'] == 'crc32') echo 'selected'; ?>>CRC32 >> 2495551279</option>
@@ -555,6 +555,13 @@ auto_delete(); //定时删除
                             <option value="jpeg" <?php if ($config['imgConvert'] == 'jpeg') echo 'selected'; ?>>JPG</option>
                             <option value="gif" <?php if ($config['imgConvert'] == 'gif') echo 'selected'; ?>>GIF</option>
                             <option value="bmp" <?php if ($config['imgConvert'] == 'bmp') echo 'selected'; ?>>BMP</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label data-toggle="tooltip" title="jpg/png 上传后同格式重编码，剥离内嵌载荷与 EXIF；动图不处理。关闭后原文件直接落盘">上传重编码 | 安全</label>
+                        <select class="chosen-select form-control" name="reencode">
+                            <option value="1" <?php if (!isset($config['reencode']) || $config['reencode']) echo 'selected'; ?>>开启（推荐）</option>
+                            <option value="0" <?php if (isset($config['reencode']) && !$config['reencode']) echo 'selected'; ?>>关闭</option>
                         </select>
                     </div>
                     <div class="form-group col-md-2">
