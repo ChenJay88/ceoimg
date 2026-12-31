@@ -52,10 +52,11 @@ admin/logs/
 config/config.php
 config/api_key.php
 config/config.guest.php
+# 默认配置模板入库（Docker 首次启动生成正式配置）
+!config/config.default.php
+!config/api_key.default.php
+!config/config.guest.default.php
+
+# ---- 备份文件 ----
 *.bak*
 .user.ini
-
-!admin/logs/.gitkeep
-
-# 一键更新的本地备份（含配置/数据，勿入库、勿打进镜像）
-backups/
